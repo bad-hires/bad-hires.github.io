@@ -27,7 +27,7 @@ Medina.
 
 * Hand-written **HTML, CSS, and vanilla JavaScript**, with no build step and no framework
 * Typography: **Anton**, **Abril Fatface**, **Permanent Marker** and **Special Elite**, self-hosted in `fonts/`
-* **Google Analytics** support, loaded only after explicit GDPR consent
+* **Cloudflare Web Analytics**, cookieless, with no consent banner needed
 * **GitHub Pages** for hosting
 
 ## License

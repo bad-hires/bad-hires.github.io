@@ -57,15 +57,26 @@ if (calm) {
   }), { rootMargin: '0px 0px -12% 0px' });
   targets.forEach(el => seen.observe(el));
 
-  /* Cover parallax and the sliding tape. */
+  /* Parallax: the cover decorations, the sliding tape, and the ghost type behind each section.
+     The content itself always scrolls normally. */
   const layers = all('[data-speed]');
+  const ghosts = all('[data-ghost]');
   const track = document.querySelector('.track');
   let queued = false;
   const frame = () => {
     queued = false;
+    const h = innerHeight;
     layers.forEach(el => el.style.translate = `0 ${scrollY * el.dataset.speed}px`);
     track.style.translate = `${-(scrollY * .35) % (track.scrollWidth / 2)}px 0`;
+    for (const section of ghosts) {
+      const r = section.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) continue;
+      // 0 when the section is centred on screen; the ghost lags behind, at most 140px either way
+      const lag = Math.max(-140, Math.min(140, (h / 2 - (r.top + r.height / 2)) * .18));
+      section.style.setProperty('--gy', `${lag.toFixed(1)}px`);
+    }
   };
+  addEventListener('resize', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } });
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 }
@@ -84,10 +95,13 @@ if (navigator.share && matchMedia('(pointer: coarse)').matches) {
 }
 document.querySelector('[data-copy]').addEventListener('click', async e => {
   const button = e.currentTarget;
+  const label = button.dataset.label ??= button.textContent;
   try {
     await navigator.clipboard.writeText(url);
     button.textContent = status.textContent = 'Link copied';
   } catch {
     button.textContent = status.textContent = 'Copy it from the address bar';
   }
+  clearTimeout(button.reset);
+  button.reset = setTimeout(() => { button.textContent = label; }, 2500);
 });

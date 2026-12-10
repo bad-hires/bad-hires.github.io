@@ -72,7 +72,7 @@ a, button { touch-action: manipulation; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
 /* blue disappears on dark and red backgrounds */
-.rules :focus-visible, .share :focus-visible, .colophon :focus-visible, .consent :focus-visible { outline-color: var(--white); }
+.rules :focus-visible, .share :focus-visible, .colophon :focus-visible { outline-color: var(--white); }
 .problems:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: 10px; top: -5rem; z-index: 60; background: var(--ink); color: var(--white); padding: .6rem 1rem; }
@@ -166,7 +166,9 @@ a:hover { text-decoration-thickness: 3px; }
 /* ghost type: huge, mirrored and faint, as if printed on the back of the sheet */
 [data-ghost]::after { content: attr(data-ghost); content: attr(data-ghost) / ""; position: absolute; z-index: 0; left: -2%; right: -2%; top: 18%; pointer-events: none;
   font: 400 clamp(9rem, 30vw, 26rem)/.85 var(--display); text-transform: uppercase; text-align: center; white-space: nowrap; overflow: hidden;
-  color: currentColor; opacity: .05; scale: -1 1; rotate: -4deg; }
+  color: currentColor; opacity: .05; scale: -1 1; rotate: -4deg;
+  /* parallax: zine.js sets --gy so the ghost drifts slower than the page */
+  translate: 0 var(--gy, 0px); }
 .problems > :not(.tear):not(.pin), .diagnosis > :not(.tear):not(.pin), .rules > :not(.tear):not(.pin), .share > :not(.tear):not(.pin) { position: relative; z-index: 1; }
 
 /* tape and staples that cross the torn edge, so sections look pasted together */
@@ -214,13 +216,16 @@ a:hover { text-decoration-thickness: 3px; }
 .definition { max-width: 40rem; margin: -1rem auto 3.5rem; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; text-align: center; }
 .definition strong { display: block; margin-top: .6rem; font: 400 clamp(1.4rem, 3.4vw, 2rem)/1.2 var(--display); text-transform: uppercase; }
 .diag { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3rem; align-items: start; }
-.notepad { padding: 2.4rem 1.8rem 2rem 3.4rem; rotate: -1.2deg; filter: drop-shadow(5px 8px 4px rgba(0,0,0,.22));
-  background: linear-gradient(90deg, transparent 2.3rem, #d98c8c 2.3rem calc(2.3rem + 2px), transparent calc(2.3rem + 2px)), repeating-linear-gradient(var(--white) 0 2rem, #b7cbe4 2rem calc(2rem + 1px)); background-position: 0 .55rem; }
-.notepad h3, .ledger caption { margin: 0 0 1rem; font: 400 clamp(1.6rem, 3.4vw, 2.1rem)/1.1 var(--display); text-transform: uppercase; text-align: left; }
+/* ruled notepad: the padding, the heading and every list line are multiples of 2rem, the rule height,
+   so the text always sits on a line */
+.notepad { --m: 2.3rem; padding: 2rem 1.8rem 2rem 3.4rem; rotate: -1.2deg; filter: drop-shadow(5px 8px 4px rgba(0,0,0,.22)); background-color: var(--white);
+  background-image: linear-gradient(90deg, transparent var(--m), #d98c8c var(--m) calc(var(--m) + 2px), transparent calc(var(--m) + 2px)), repeating-linear-gradient(transparent 0 calc(2rem - 1px), #b7cbe4 calc(2rem - 1px) 2rem); }
+.notepad h3 { margin: 0 0 2rem; font: 400 clamp(1.6rem, 3.4vw, 2.1rem)/2rem var(--display); text-transform: uppercase; }
+.ledger caption { margin: 0 0 1rem; font: 400 clamp(1.6rem, 3.4vw, 2.1rem)/1.1 var(--display); text-transform: uppercase; text-align: left; }
 .checklist { list-style: none; margin: 0; padding: 0; }
-.checklist li { position: relative; padding: .45rem 0 .45rem 2.2rem; line-height: 1.45; }
-.checklist li::before { content: ""; position: absolute; left: 0; top: .6rem; width: 1.25rem; height: 1.25rem; border: 2px solid var(--ink); background: #fff; }
-.checklist li::after { content: "✓"; position: absolute; left: .1rem; top: -.15rem; font: 1.9rem/1 var(--marker); color: var(--blue);
+.checklist li { position: relative; padding: 0 0 0 2.2rem; line-height: 2rem; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .32rem; width: 1.25rem; height: 1.25rem; border: 2px solid var(--ink); background: #fff; }
+.checklist li::after { content: "✓"; position: absolute; left: .1rem; top: -.45rem; font: 1.9rem/1 var(--marker); color: var(--blue);
   transition: opacity .15s, scale .3s var(--slap); transition-delay: calc(var(--n) * 160ms + .45s); }
 .js .notepad:not(.in) .checklist li::after { opacity: 0; scale: 2; }
 .ledger { padding: 2rem 1.8rem 1.6rem; background: #dedbd2; rotate: 1.2deg; box-shadow: 7px 9px 0 rgba(0,0,0,.18);
@@ -309,18 +314,6 @@ a:hover { text-decoration-thickness: 3px; }
 .small { margin: 0 0 .5rem; font-size: .85rem; color: #c9c5b8; }
 .legal { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .6rem 1.6rem; margin: 2.4rem 0 0; font-size: .9rem; line-height: 1.4; }
 .legal > * { padding: .2rem 0; }
-.linkish { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
-.linkish[hidden] { display: none; }
-
-/* ---------- consent note (built by consent.js, only when analytics is on) ---------- */
-.consent { position: fixed; z-index: 50; left: 12px; right: 12px; bottom: 12px; max-width: 34rem; margin: 0 auto; padding: 1.1rem 1.3rem 1.3rem; background: var(--white); color: var(--ink); border: 3px solid var(--ink); box-shadow: 7px 8px 0 var(--red); text-align: center; }
-.consent[hidden] { display: none; }
-.consent p { margin: 0 0 .9rem; font-size: 1rem; }
-.consent div { display: flex; justify-content: center; gap: 1.2rem; }
-/* both choices look the same on purpose: saying no must be as easy as saying yes */
-.consent button { min-width: 7rem; border: 3px solid var(--ink); padding: .55rem 1rem; background: var(--ink); color: var(--white); font: 400 1.15rem/1 var(--display); text-transform: uppercase; cursor: pointer; }
-.consent button:hover, .consent button:focus-visible { background: var(--red); }
-.consent :focus-visible { outline-color: var(--blue); }
 
 /* ---------- plain pages: privacy and 404 ---------- */
 .doc { max-width: 66ch; margin: 0 auto; padding: 3rem 1.2rem 6rem; overflow-wrap: break-word; }
@@ -340,8 +333,7 @@ a:hover { text-decoration-thickness: 3px; }
   .stamp.red { top: auto; bottom: 8%; }
   .orgchart { right: 4%; bottom: 5%; width: 150px; font-size: .62rem; }
   .safetypin { left: -20px; width: 80px; top: -16px; }
-  .notepad { padding-left: 2.8rem; }
-  .notepad { background-position: 0 .55rem; background-image: linear-gradient(90deg, transparent 1.8rem, #d98c8c 1.8rem calc(1.8rem + 2px), transparent calc(1.8rem + 2px)), repeating-linear-gradient(var(--white) 0 2rem, #b7cbe4 2rem calc(2rem + 1px)); }
+  .notepad { --m: 1.8rem; padding-left: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover h1 .l { animation: none; }
