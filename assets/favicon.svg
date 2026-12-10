@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- two cut-out letters filling the whole square, so they stay readable at 16px -->
+  <g transform="rotate(-3 17 32)">
+    <path fill="#0d0d0d" d="M1 3l31-2-1 61-28-1z"/>
+    <path fill="#fbf8ee" fill-rule="evenodd" d="M5 9h14q10 0 10 11.500 0 7.500-5 10.500 6 3 6 11.500 0 12.500-11 12.500H5zM13 17v10h4.500q3.500 0 3.500-5t-3.500-5zM13 35v12h5q4 0 4-6t-4-6z"/>
+  </g>
+  <g transform="rotate(3 48 32)">
+    <path fill="#c4161c" d="M32 1l31 2-2 58-28 2z"/>
+    <path fill="#fbf8ee" d="M36 9h9v18h6V9h9v46h-9V36h-6v19h-9z"/>
+  </g>
+</svg>

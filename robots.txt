@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bad-hires.com/sitemap.xml

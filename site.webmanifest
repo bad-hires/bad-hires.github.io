@@ -1,0 +1,12 @@
+{
+  "name": "Bad Hires",
+  "short_name": "Bad Hires",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#ece4cf",
+  "background_color": "#ece4cf",
+  "display": "browser",
+  "start_url": "/"
+}
