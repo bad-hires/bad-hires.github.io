@@ -7,6 +7,8 @@
 </p>
 
 <p align="center">
+<a href="https://github.com/bad-hires/bad-hires.github.io/releases"><img src="https://img.shields.io/badge/Release-1.0.0-c4161c?logo=github&logoColor=white" alt="Release" /></a>
+<a href="https://github.com/bad-hires/bad-hires.github.io/actions/workflows/static.yml"><img src="https://img.shields.io/github/actions/workflow/status/bad-hires/bad-hires.github.io/static.yml?branch=main&label=Deploy&logo=githubactions&logoColor=white" alt="Deploy status" /></a>
 <a href="https://github.com/bad-hires/bad-hires.github.io/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT_%26_ARR-444444.svg?logo=1password&logoColor=white" alt="License: MIT (code) and All Rights Reserved (content)" /></a>
 <a href="https://github.com/bad-hires/bad-hires.github.io"><img src="https://img.shields.io/badge/Claude AI-444444?logo=anthropic&logoColor=cc6b49" alt="Built with Claude AI" /></a>
 </p>
@@ -35,6 +37,6 @@ Medina.
 Dual-licensed:
 
 * **Code** (markup, styles, scripts): [MIT](LICENSE)
-* **Content** (text, artwork, images): &copy; Francisco Vilgre La Madrid, all rights reserved
+* **Content** (text, artwork, images): &copy; Bad Hires (bad-hires.com), all rights reserved
 
 Fonts keep their own licenses. See [`LICENSE`](LICENSE) for the full terms.

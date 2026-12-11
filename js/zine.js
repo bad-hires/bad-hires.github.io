@@ -81,6 +81,11 @@ if (calm) {
   frame();
 }
 
+/* The rules poster prints on one A4 sheet (see @media print in style.css). */
+const printButton = document.querySelector('[data-print]');
+printButton.hidden = false;
+printButton.addEventListener('click', () => print());
+
 /* Pass it on: the phone's own share sheet where it exists, and a copy-link button everywhere. */
 const url = document.querySelector('link[rel="canonical"]').href;
 const status = document.querySelector('[data-copy-status]');
