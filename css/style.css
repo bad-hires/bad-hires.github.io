@@ -136,7 +136,7 @@ a:hover { text-decoration-thickness: 3px; }
 .clipping { z-index: 2; left: 3.5%; bottom: 11%; width: 235px; padding: 1rem 1rem 1.3rem; background: #ded8c6; rotate: -7deg; box-shadow: 3px 6px 8px rgba(0,0,0,.2);
   clip-path: polygon(0 3%, 12% 0, 31% 4%, 55% 1%, 78% 5%, 100% 0, 97% 96%, 80% 100%, 61% 95%, 38% 99%, 19% 94%, 2% 98%); }
 .clipping strong { display: block; font: 400 1.6rem/1.05 'Abril Fatface', Georgia, serif; border-bottom: 2px solid var(--ink); padding-bottom: .45rem; margin-bottom: .45rem; }
-.clipping span { display: block; font-size: .8rem; line-height: 1.4; text-align: justify; }
+.clipping span { display: block; font-size: .8rem; line-height: 1.4; text-align: justify; hyphens: auto; }
 .shout { right: 15%; top: 11%; rotate: 13deg; font: clamp(2.2rem, 6vw, 4.6rem)/1 var(--marker); color: var(--red); }
 .stamp { border: 5px solid currentColor; padding: .1em .5em; font: 400 clamp(1rem, 2.4vw, 1.8rem)/1.3 var(--display); text-transform: uppercase; background: var(--paper); }
 .stamp.blue { color: var(--blue); right: 3%; top: 55%; rotate: 11deg; }
@@ -165,7 +165,7 @@ a:hover { text-decoration-thickness: 3px; }
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .03' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   /* one horizontal fold, a light edge and a dark edge, with a soft shadow around it */
   --crease: linear-gradient(transparent calc(42% - 60px), rgba(0,0,0,.035) 42%, transparent calc(42% + 60px)),
-            linear-gradient(transparent calc(42% - 1px), rgba(255,255,255,.32) calc(42% - 1px) 42%, rgba(0,0,0,.08) 42% calc(42% + 1px), transparent calc(42% + 1px));
+            linear-gradient(transparent calc(42% - 1px), rgba(255,255,255,.16) calc(42% - 1px) 42%, rgba(0,0,0,.04) 42% calc(42% + 1px), transparent calc(42% + 1px));
 }
 .problems, .diagnosis, .rules, .share { position: relative; overflow-x: clip; padding: 6.5rem 1.2rem 7.5rem; }
 .problems, .diagnosis, .share { background-image: var(--crease), var(--fibre); }
@@ -209,11 +209,17 @@ a:hover { text-decoration-thickness: 3px; }
 .cost-stamp { display: inline-block; margin-right: .4rem; padding: 0 .4rem; border: 3px solid var(--red); color: var(--red); font: 400 1.05rem/1.4 var(--display); text-transform: uppercase; rotate: -6deg; vertical-align: .1em;
   transition: opacity .15s, scale .32s var(--slap); transition-delay: calc(var(--n, 0) * 110ms + .5s); }
 .js .card:not(.in) .cost-stamp { opacity: 0; scale: 2.4; }
+/* the brand red is too light on the yellow and pink papers */
+.note .cost-stamp, .carbon .cost-stamp { color: #9e1015; border-color: #9e1015; }
 .closer { width: fit-content; max-width: 40rem; margin: 4.5rem auto 0; padding: 1rem 1.6rem; background: var(--ink); color: var(--white); font: 400 clamp(1.4rem, 3.4vw, 2rem)/1.2 var(--display); text-transform: uppercase; text-align: center; rotate: -1deg; box-shadow: 6px 7px 0 rgba(60,35,0,.3);
   clip-path: polygon(0 4%, 22% 0, 48% 3%, 76% 0, 100% 5%, 99% 95%, 72% 100%, 45% 96%, 18% 100%, 1% 96%); }
-.footnote { width: fit-content; max-width: 36rem; margin: 2.2rem auto 0; padding: .7rem 1.1rem; background: var(--white); font-size: .95rem; text-align: center; rotate: .8deg; box-shadow: 4px 5px 0 rgba(60,35,0,.25); }
-.footnote a { white-space: nowrap; }
-.footnote + .footnote { margin-top: 1rem; rotate: -.6deg; }
+/* the proof: two clippings with big numbers, before the closer */
+.stats { max-width: 760px; margin: 4.5rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.6rem; }
+.stat { padding: 1.3rem 1.4rem 1.4rem; background: var(--white); text-align: center; rotate: .8deg; box-shadow: 4px 5px 0 rgba(60,35,0,.25); }
+.stat + .stat { rotate: -.8deg; }
+.stat p { margin: 0; font-size: .95rem; }
+.stat strong { display: block; margin-bottom: .5rem; font: 400 clamp(2.8rem, 7vw, 4rem)/1.05 var(--display); text-transform: uppercase; color: var(--red); }
+.stat a { display: inline-block; padding: .2rem 0; white-space: nowrap; }
 
 /* cards (the paper styles and fasteners below are shared) */
 .card { position: relative; display: grid; filter: drop-shadow(5px 8px 4px rgba(60,35,0,.3)); rotate: -2deg; }
@@ -335,6 +341,15 @@ a:hover { text-decoration-thickness: 3px; }
 .share-buttons [hidden] { display: none; }
 .share .btn { box-shadow: 5px 6px 0 var(--white); }
 .share .btn.alt { box-shadow: 5px 6px 0 var(--red); }
+/* sharing is the point of the page: big buttons, little dead space after them */
+.share { padding-bottom: 4.5rem; }
+.share .btn { padding: 1.2rem clamp(1.2rem, 5vw, 2.2rem); font-size: clamp(1.35rem, 6vw, 1.7rem); }
+/* red scraps vanish on the red section, black ones on the black section */
+.rules .title .ransom .b, .rules .title .ransom .e { --scrap: #fbf8ee; background: var(--white); color: var(--red); }
+.rules .title .ransom .b { color: var(--ink); }
+.share .title .ransom .a { --scrap: #fbf8ee; background: var(--white); color: var(--ink); }
+
+.works h3, .study h3, .credit, .ask { text-wrap: balance; }
 
 /* ---------- 6. colophon ---------- */
 .colophon { position: relative; z-index: 2; background: #141414; color: var(--white); padding: 1rem 1.2rem 3.5rem; text-align: center; }
