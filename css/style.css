@@ -226,6 +226,8 @@ a:hover { text-decoration-thickness: 3px; }
 .card:nth-child(2) { rotate: 1.8deg; }
 .card:nth-child(3) { rotate: .9deg; }
 .card:nth-child(4) { rotate: -1.4deg; }
+/* the fifth card has a row to itself, centred, so the grid has no hole */
+.card:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: min(100%, 620px); rotate: -.8deg; }
 .sheet { position: relative; padding: 3rem 1.6rem 1.8rem; background: var(--white); }
 
 /* ---------- 3. the diagnosis ---------- */

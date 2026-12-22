@@ -6,7 +6,7 @@ Bad Hires (https://bad-hires.com) is a one-page manifesto for people who challen
 
 ## What the page covers
 
-- The problem: four ways organisations lose their best people, quietly (questions read as attitude; accountable, not authorised; collaboration theatre; visibility over value), each framed as a cost to the organisation.
+- The problem: five ways organisations lose their best people, quietly (questions read as attitude; accountable, not authorised; collaboration theatre; visibility over value; managed like a chatbot), each framed as a cost to the organisation.
 - The diagnosis: what a bad hire is, and how a good rebel differs from one who is just loud.
 - The fix: how to be a bad hire and still have a job on Friday, in seven practical rules.
 
