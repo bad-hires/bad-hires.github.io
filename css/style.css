@@ -209,8 +209,8 @@ a:hover { text-decoration-thickness: 3px; }
 .cost-stamp { display: inline-block; margin-right: .4rem; padding: 0 .4rem; border: 3px solid var(--red); color: var(--red); font: 400 1.05rem/1.4 var(--display); text-transform: uppercase; rotate: -6deg; vertical-align: .1em;
   transition: opacity .15s, scale .32s var(--slap); transition-delay: calc(var(--n, 0) * 110ms + .5s); }
 .js .card:not(.in) .cost-stamp { opacity: 0; scale: 2.4; }
-/* the brand red is too light on the yellow and pink papers */
-.note .cost-stamp, .carbon .cost-stamp { color: #9e1015; border-color: #9e1015; }
+/* the brand red is too light on the yellow, pink and newsprint papers */
+.note .cost-stamp, .carbon .cost-stamp, .news .cost-stamp { color: #9e1015; border-color: #9e1015; }
 .closer { width: fit-content; max-width: 40rem; margin: 4.5rem auto 0; padding: 1rem 1.6rem; background: var(--ink); color: var(--white); font: 400 clamp(1.4rem, 3.4vw, 2rem)/1.2 var(--display); text-transform: uppercase; text-align: center; rotate: -1deg; box-shadow: 6px 7px 0 rgba(60,35,0,.3);
   clip-path: polygon(0 4%, 22% 0, 48% 3%, 76% 0, 100% 5%, 99% 95%, 72% 100%, 45% 96%, 18% 100%, 1% 96%); }
 /* the proof: two clippings with big numbers, before the closer */
@@ -220,14 +220,18 @@ a:hover { text-decoration-thickness: 3px; }
 .stat p { margin: 0; font-size: .95rem; }
 .stat strong { display: block; margin-bottom: .5rem; font: 400 clamp(2.8rem, 7vw, 4rem)/1.05 var(--display); text-transform: uppercase; color: var(--red); }
 .stat a { display: inline-block; padding: .2rem 0; white-space: nowrap; }
+.stat.quote { grid-column: 1 / -1; margin: 0; rotate: -.4deg; }
+.quote blockquote { margin: 0; }
+.quote strong { font-size: clamp(1.8rem, 4.5vw, 2.8rem); text-wrap: balance; }
+.quote figcaption { margin-top: .6rem; font-size: .9rem; }
 
 /* cards (the paper styles and fasteners below are shared) */
 .card { position: relative; display: grid; filter: drop-shadow(5px 8px 4px rgba(60,35,0,.3)); rotate: -2deg; }
 .card:nth-child(2) { rotate: 1.8deg; }
 .card:nth-child(3) { rotate: .9deg; }
 .card:nth-child(4) { rotate: -1.4deg; }
-/* the fifth card has a row to itself, centred, so the grid has no hole */
-.card:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: min(100%, 620px); rotate: -.8deg; }
+.card:nth-child(5) { rotate: -.8deg; }
+.card:nth-child(6) { rotate: 1.3deg; }
 .sheet { position: relative; padding: 3rem 1.6rem 1.8rem; background: var(--white); }
 
 /* ---------- 3. the diagnosis ---------- */
